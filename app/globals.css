@@ -1,0 +1,66 @@
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --line: #262b36;
+  --text: #e8eaf0;
+  --muted: #9aa3b2;
+  --accent: #ff3b5c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { margin: 0 0 8px; }
+
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.brand { font-size: 22px; font-weight: 700; color: var(--accent); }
+.auth { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; }
+.auth form { margin: 0; }
+.banner { height: 160px; background: linear-gradient(120deg, #2b1030, #ff3b5c55) center / cover no-repeat; }
+
+.shell { display: flex; min-height: calc(100vh - 220px); }
+.sidebar { width: 210px; flex-shrink: 0; padding: 16px 12px; background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.sidebar a { padding: 10px 14px; border-radius: 8px; color: var(--muted); }
+.sidebar a:hover { background: var(--line); color: var(--text); }
+.content { flex: 1; padding: 20px; min-width: 0; }
+
+.btn { display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--line); color: var(--text); cursor: pointer; font: inherit; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.liked { color: var(--accent); border-color: var(--accent); }
+.btn.danger { color: #ff7b7b; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: block; }
+.card .thumb { aspect-ratio: 16 / 9; background: #000; }
+.card .thumb img, .card .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card h3, .card p, .card small { margin: 0; padding: 8px 12px 0; }
+.card p { color: var(--muted); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card small { display: block; padding-bottom: 12px; color: var(--muted); }
+
+.watch { max-width: 900px; }
+.watch video { width: 100%; max-height: 70vh; background: #000; border-radius: 12px; }
+.meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0; }
+.desc { color: var(--muted); white-space: pre-wrap; }
+.comments { margin-top: 24px; }
+.comment { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.comment b { margin-right: 8px; }
+.comment small { color: var(--muted); }
+
+.form { display: flex; flex-direction: column; gap: 10px; max-width: 460px; }
+.form input, .form textarea, .form select { padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; }
+.form label { color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.error { background: #3a1620; border: 1px solid #7a2236; padding: 10px; border-radius: 8px; margin-bottom: 14px; max-width: 460px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.row form { display: inline; margin: 0; }
+.actions { display: flex; gap: 8px; }
+
+.reels { height: calc(100vh - 260px); min-height: 480px; overflow-y: auto; scroll-snap-type: y mandatory; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.reel { scroll-snap-align: start; height: 100%; flex-shrink: 0; display: flex; align-items: flex-end; gap: 14px; }
+.reel video { height: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000; border-radius: 14px; }
+.reel .info { max-width: 220px; padding-bottom: 12px; }
+
+@media (max-width: 720px) {
+  .shell { flex-direction: column; }
+  .sidebar { width: 100%; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .banner { height: 110px; }
+}
